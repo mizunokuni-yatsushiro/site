@@ -70,7 +70,7 @@
   (function () {
     var base = 'https://script.google.com/macros/s/AKfycbwnGkwNzhYmzxnV4v3jxdFJ6U1RaXXM3qbeaBwE_SHlvwxKci2F__R7fopupmg0YBNDEA/exec';
     var app = document.getElementById('app');
-    app.addEventListener('load', function () { document.body.classList.add('loaded'); });
+    app.addEventListener('load', function () { document.body.classList.add('loaded'); fit(); });
     app.src = base + location.search + location.hash;
     function fit() {
       var h = document.getElementById('top').offsetHeight;
