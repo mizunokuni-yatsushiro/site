@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>給水マップ</title>
+<!-- 関係者だけで使うページ：検索エンジンに載せない -->
+<meta name="robots" content="noindex, nofollow, noarchive">
+<meta name="referrer" content="no-referrer">
+<style>
+  html, body { margin: 0; padding: 0; height: 100%; overflow: hidden; background: #fff; }
+  #app { position: fixed; top: 0; left: 0; width: 100%; height: 100%; height: 100dvh; border: 0; display: block; }
+  #fallback { font: 16px/1.7 sans-serif; padding: 24px; }
+</style>
+</head>
+<body>
+<!-- 給水マップ（Google Apps Script）をこのページの中に表示します。
+     現在地（ナビ）・画面の点灯維持を使うため allow に geolocation と screen-wake-lock を入れています。
+     URL の ?以降は、そのままアプリに引き渡します。 -->
+<iframe id="app" title="給水マップ" allow="geolocation; screen-wake-lock; clipboard-write"></iframe>
+<noscript>
+  <div id="fallback">表示できない場合は <a href="https://script.google.com/macros/s/AKfycbydF-Y1FoihbiURVdZoyYy9N3--Fvc_g3QWPvwvpkbTsn5nzRZTYj35MZta1MZkJ8lb/exec">こちら</a> を開いてください。</div>
+</noscript>
+<script>
+  (function () {
+    var EXEC = 'https://script.google.com/macros/s/AKfycbydF-Y1FoihbiURVdZoyYy9N3--Fvc_g3QWPvwvpkbTsn5nzRZTYj35MZta1MZkJ8lb/exec';
+    document.getElementById('app').src = EXEC + location.search + location.hash;
+  })();
+</script>
+</body>
+</html>
